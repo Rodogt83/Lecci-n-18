@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física - Lección 18: Electricidad | 4to Bachillerato | Escolaris</title>
+    <style>
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --azul-claro: #f0f8ff;
+            --blanco: #fff;
+            --grad-principal: linear-gradient(135deg, #244b5a 0%, #3a6b7a 100%);
+            --grad-naranja: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            --sombra: 0 4px 20px rgba(36, 75, 90, .15)
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--azul-claro);
+            min-height: 100vh;
+            overflow: hidden
+        }
+
+        .pres {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            padding: 40px 100px;
+            background: var(--blanco);
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            animation: fadeIn .4s ease
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 80px;
+            background: var(--grad-naranja);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--blanco);
+            z-index: 1000;
+            transition: all .3s;
+            box-shadow: var(--sombra)
+        }
+
+        .nav:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 25px rgba(219, 96, 21, .4)
+        }
+
+        .nav.l {
+            left: 0;
+            border-radius: 0 15px 15px 0
+        }
+
+        .nav.r {
+            right: 0;
+            border-radius: 15px 0 0 15px
+        }
+
+        .nav:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            transform: translateY(-50%)
+        }
+
+        .pbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: var(--grad-naranja);
+            transition: width .3s;
+            z-index: 1000
+        }
+
+        .scnt {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            background: var(--azul);
+            color: var(--blanco);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: .9rem;
+            font-weight: bold;
+            z-index: 1000
+        }
+
+        .st {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--azul);
+            text-align: center;
+            margin-bottom: 30px
+        }
+
+        .ss {
+            font-size: 1.3rem;
+            color: var(--naranja);
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .cb {
+            background: var(--azul-claro);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 15px 0;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: var(--sombra)
+        }
+
+        .hb {
+            background: linear-gradient(135deg, #fff9e6, #fff3cc);
+            border-left: 5px solid var(--amarillo);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 15px 0
+        }
+
+        .cover {
+            background: var(--grad-principal);
+            color: var(--blanco);
+            justify-content: center;
+            text-align: center
+        }
+
+        .cover .st {
+            color: var(--blanco);
+            font-size: 2.8rem;
+            margin-bottom: 10px
+        }
+
+        .badge {
+            background: var(--grad-naranja);
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 15px 0;
+            display: inline-block
+        }
+
+        .cill {
+            font-size: 6rem;
+            margin: 30px 0;
+            animation: fl 3s ease-in-out infinite
+        }
+
+        @keyframes fl {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-15px)
+            }
+        }
+
+        .objl {
+            list-style: none;
+            padding: 0
+        }
+
+        .objl li {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: var(--azul)
+        }
+
+        .oi {
+            background: var(--grad-naranja);
+            color: var(--blanco);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-weight: bold
+        }
+
+        .kwc {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px
+        }
+
+        .kw {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            border-top: 4px solid var(--naranja);
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px
+        }
+
+        .kw .ic {
+            font-size: 3rem;
+            margin-bottom: 10px
+        }
+
+        .kw h3 {
+            color: var(--naranja);
+            margin-bottom: 10px
+        }
+
+        .kw p {
+            color: var(--azul);
+            font-size: .95rem
+        }
+
+        .fb {
+            background: linear-gradient(135deg, #244b5a, #3a6b7a);
+            color: white;
+            border-radius: 20px;
+            padding: 25px 35px;
+            margin: 15px auto;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            max-width: 600px;
+            box-shadow: var(--sombra)
+        }
+
+        .dc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 850px;
+            margin: 15px 0
+        }
+
+        .dcard {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            flex: 1;
+            min-width: 220px;
+            max-width: 260px;
+            border-bottom: 4px solid var(--naranja);
+            transition: transform .3s
+        }
+
+        .dcard:hover {
+            transform: translateY(-5px)
+        }
+
+        .dcard .ic {
+            font-size: 3rem;
+            margin-bottom: 10px
+        }
+
+        .dcard h4 {
+            color: var(--azul);
+            margin-bottom: 8px
+        }
+
+        .dcard p {
+            color: #555;
+            font-size: .95rem
+        }
+
+        .sb {
+            background: linear-gradient(135deg, #e8f4f8, #d0e8f0);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            border-left: 5px solid var(--azul)
+        }
+
+        .sn {
+            background: var(--azul);
+            color: var(--blanco);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px
+        }
+
+        .ea {
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: var(--sombra)
+        }
+
+        .ec {
+            background: rgba(255, 255, 255, .15);
+            border: 2px solid rgba(255, 255, 255, .3);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: center
+        }
+
+        .ec:hover {
+            background: rgba(255, 255, 255, .25);
+            transform: scale(1.03)
+        }
+
+        .ec .ic {
+            font-size: 2.5rem
+        }
+
+        .ei {
+            display: none;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px
+        }
+
+        .ei.show {
+            display: block;
+            animation: su .3s ease
+        }
+
+        .ac {
+            max-width: 800px;
+            width: 100%
+        }
+
+        .qb {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: var(--sombra)
+        }
+
+        .qt {
+            font-size: 1.3rem;
+            color: var(--azul);
+            margin-bottom: 25px;
+            text-align: center
+        }
+
+        .oc {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .ob {
+            background: var(--azul-claro);
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            color: var(--azul);
+            font-family: inherit
+        }
+
+        .ob:hover {
+            border-color: var(--naranja);
+            transform: translateX(5px)
+        }
+
+        .ob.correct {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #28a745
+        }
+
+        .ob.incorrect {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-color: #dc3545
+        }
+
+        .fdb {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+            animation: su .3s ease
+        }
+
+        @keyframes su {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fdb.correct {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 5px solid #28a745;
+            display: block
+        }
+
+        .fdb.incorrect {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+            border-left: 5px solid var(--amarillo);
+            display: block
+        }
+
+        .fi {
+            font-size: 1.5rem;
+            margin-right: 10px
+        }
+
+        .rb {
+            background: var(--grad-naranja);
+            color: var(--blanco);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: transform .3s
+        }
+
+        .rb:hover {
+            transform: scale(1.05)
+        }
+
+        .gc {
+            background: var(--blanco);
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: var(--sombra)
+        }
+
+        .gi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0
+        }
+
+        .gitem {
+            background: var(--azul-claro);
+            border: 3px solid var(--azul);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all .3s;
+            min-width: 160px;
+            text-align: center
+        }
+
+        .gitem:hover {
+            transform: scale(1.05);
+            border-color: var(--naranja)
+        }
+
+        .gitem.ca {
+            background: linear-gradient(135deg, #28a745, #34ce57);
+            color: var(--blanco);
+            border-color: #28a745
+        }
+
+        .gitem.wa {
+            background: linear-gradient(135deg, #dc3545, #e74c5c);
+            color: var(--blanco);
+            border-color: #dc3545
+        }
+
+        .gs {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--azul);
+            margin-top: 20px
+        }
+
+        .ps {
+            background: linear-gradient(135deg, #e8f4f8, #d0e8f0);
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center
+        }
+
+        .ia {
+            font-size: 1.5rem;
+            padding: 15px 25px;
+            border: 3px solid var(--azul);
+            border-radius: 15px;
+            text-align: center;
+            width: 180px;
+            margin: 10px
+        }
+
+        .ckb {
+            background: var(--azul);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 15px;
+            transition: all .3s
+        }
+
+        .ckb:hover {
+            background: var(--naranja);
+            transform: scale(1.05)
+        }
+
+        .qp {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center
+        }
+
+        .qd {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ddd
+        }
+
+        .qd.active {
+            background: var(--naranja)
+        }
+
+        .qd.completed {
+            background: #28a745
+        }
+
+        .qd.wrong {
+            background: #dc3545
+        }
+
+        .rc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 800px
+        }
+
+        .rcard {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 30px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            border-top: 4px solid var(--amarillo)
+        }
+
+        .rcard .ic {
+            font-size: 3rem;
+            margin-bottom: 15px
+        }
+
+        .rcard h3 {
+            color: var(--azul);
+            margin-bottom: 15px
+        }
+
+        .rta {
+            width: 100%;
+            min-height: 80px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit
+        }
+
+        .rta:focus {
+            border-color: var(--naranja);
+            outline: none
+        }
+
+        .cls {
+            background: var(--grad-principal);
+            color: var(--blanco);
+            justify-content: center;
+            text-align: center
+        }
+
+        .cls .st {
+            color: var(--blanco)
+        }
+
+        .abadge {
+            background: var(--grad-naranja);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 30px auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, .3);
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.1)
+            }
+        }
+
+        .cm {
+            font-size: 1.3rem;
+            max-width: 600px;
+            line-height: 1.6;
+            margin: 20px auto
+        }
+
+        @media(max-width:768px) {
+            .slide {
+                padding: 30px 70px
+            }
+
+            .nav {
+                width: 45px;
+                height: 60px;
+                font-size: 1.8rem
+            }
+
+            .st {
+                font-size: 1.6rem
+            }
+
+            .cover .st {
+                font-size: 2rem
+            }
+
+            .fb {
+                font-size: 1.2rem;
+                padding: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres">
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide cover active" id="slide-1">
+            <div class="badge">⚛️ Física • 4to. Bachillerato</div>
+            <h1 class="st">Electricidad</h1>
+            <p class="ss" style="color:#f7be00">Lección 18 · Colegio Escolaris</p>
+            <div class="cill">💡🔌⚡</div>
+            <p style="font-size:1.15rem;margin-top:20px;opacity:.95;font-style:italic">"Toda la ciencia es o física o
+                coleccionar estampillas." — Ernest Rutherford</p>
+        </div>
+
+        <!-- SLIDE 2: OBJETIVOS -->
+        <div class="slide" id="slide-2">
+            <h2 class="st">🎯 Objetivos de Aprendizaje</h2>
+            <p class="ss">Al finalizar esta lección podrás:</p>
+            <div class="cb">
+                <ul class="objl">
+                    <li><span class="oi">1</span><span><strong>Identificar</strong> los conceptos de corriente
+                            eléctrica, voltaje y resistencia, así como los tipos de corriente (CC y CA).</span></li>
+                    <li><span class="oi">2</span><span><strong>Calcular</strong> valores de voltaje, corriente y
+                            resistencia aplicando la Ley de Ohm (V = I · R).</span></li>
+                    <li><span class="oi">3</span><span><strong>Resolver</strong> problemas prácticos de circuitos
+                            eléctricos simples utilizando las unidades correctas del SI.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: CONOCIMIENTOS PREVIOS -->
+        <div class="slide" id="slide-3">
+            <h2 class="st">🧠 Activación de Conocimientos Previos</h2>
+            <p class="ss">Reflexiona sobre lo que ya sabes:</p>
+            <div class="cb" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center">
+                <div class="hb" style="flex:1;min-width:250px">
+                    <p style="font-size:3rem;text-align:center">⚡</p>
+                    <p style="text-align:center;color:var(--azul)"><strong>¿Qué son los electrones de
+                            deriva?</strong><br>¿Cómo se mueven los electrones dentro de un conductor?</p>
+                </div>
+                <div class="hb" style="flex:1;min-width:250px">
+                    <p style="font-size:3rem;text-align:center">🔌</p>
+                    <p style="text-align:center;color:var(--azul)"><strong>¿Qué es el flujo eléctrico?</strong><br>¿Qué
+                        necesita un circuito para que haya corriente?</p>
+                </div>
+                <div class="hb" style="flex:1;min-width:250px">
+                    <p style="font-size:3rem;text-align:center">🔋</p>
+                    <p style="text-align:center;color:var(--azul)"><strong>¿Qué es el voltaje?</strong><br>¿Por qué las
+                        pilas tienen marcado un «V»?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: PALABRAS CLAVE -->
+        <div class="slide" id="slide-4">
+            <h2 class="st">📖 Palabras Clave</h2>
+            <p class="ss">Conceptos esenciales de esta lección</p>
+            <div class="kwc">
+                <div class="kw">
+                    <div class="ic">📏</div>
+                    <h3>Ley de Ohm</h3>
+                    <p>Relación fundamental: <strong>V = I · R</strong>. El voltaje es igual a la corriente multiplicada
+                        por la resistencia.</p>
+                </div>
+                <div class="kw">
+                    <div class="ic">🔄</div>
+                    <h3>Tipos de Corriente</h3>
+                    <p><strong>CC</strong> (corriente continua): fluye en una dirección. <strong>CA</strong> (corriente
+                        alterna): cambia de dirección periódicamente.</p>
+                </div>
+                <div class="kw">
+                    <div class="ic">⚡</div>
+                    <h3>Resistencia (R)</h3>
+                    <p>Oposición al flujo de corriente en un material. Se mide en <strong>Ohmios (Ω)</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: CONTENIDO - ¿Qué es la corriente eléctrica? -->
+        <div class="slide" id="slide-5">
+            <h2 class="st">⚡ ¿Qué es la Corriente Eléctrica?</h2>
+            <p class="ss">El flujo ordenado de cargas</p>
+            <div class="cb">
+                <div class="sb">
+                    <p style="font-size:1.15rem;color:var(--azul);line-height:1.8">
+                        La <strong style="color:var(--naranja)">corriente eléctrica</strong> es el flujo ordenado de
+                        electrones a través de un conductor (como un cable de cobre).<br><br>
+                        Para que exista corriente se necesita:<br>
+                        • Una <strong>fuente de energía</strong> (pila, batería, generador)<br>
+                        • Un <strong>conductor</strong> (material que permite el paso de electrones)<br>
+                        • Un <strong>circuito cerrado</strong> (camino completo para que fluyan las cargas)
+                    </p>
+                </div>
+                <div class="hb">
+                    <p style="color:var(--azul);font-size:1.1rem">💡 <strong>Analogía:</strong> Imagina una manguera de
+                        agua. El agua que fluye equivale a la corriente eléctrica (I), la presión del agua es el voltaje
+                        (V) y el grosor de la manguera determina la resistencia (R).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: CONTENIDO - Tipos de corriente -->
+        <div class="slide" id="slide-6">
+            <h2 class="st">🔄 Tipos de Corriente Eléctrica</h2>
+            <p class="ss">CC vs. CA</p>
+            <div class="cb" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center">
+                <div class="sb" style="flex:1;min-width:280px">
+                    <p style="font-size:1.15rem;color:var(--azul);text-align:center">
+                        <span style="font-size:3rem">🔋➡️</span><br><br>
+                        <strong style="color:var(--naranja)">Corriente Continua (CC / DC)</strong><br><br>
+                        Los electrones fluyen siempre en <strong>la misma dirección</strong>.<br><br>
+                        📌 Ejemplos: pilas, baterías, cargadores USB, paneles solares.
+                    </p>
+                </div>
+                <div class="sb" style="flex:1;min-width:280px">
+                    <p style="font-size:1.15rem;color:var(--azul);text-align:center">
+                        <span style="font-size:3rem">🔌🔀</span><br><br>
+                        <strong style="color:var(--naranja)">Corriente Alterna (CA / AC)</strong><br><br>
+                        Los electrones cambian de dirección <strong>periódicamente</strong> (60 Hz en
+                        Guatemala).<br><br>
+                        📌 Ejemplos: tomacorrientes de la casa, electrodomésticos, redes eléctricas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: CONTENIDO - Voltaje, Corriente y Resistencia -->
+        <div class="slide" id="slide-7">
+            <h2 class="st">🔋 Voltaje, Corriente y Resistencia</h2>
+            <p class="ss">Las tres magnitudes fundamentales</p>
+            <div class="cb" style="max-width:750px">
+                <div class="dc" style="max-width:750px">
+                    <div class="dcard">
+                        <div class="ic">🔋</div>
+                        <h4>Voltaje (V)</h4>
+                        <p>Diferencia de potencial que «empuja» a los electrones. Se mide en <strong>Voltios
+                                (V)</strong>.</p>
+                    </div>
+                    <div class="dcard">
+                        <div class="ic">⚡</div>
+                        <h4>Corriente (I)</h4>
+                        <p>Cantidad de carga que fluye por segundo. Se mide en <strong>Amperios (A)</strong>.</p>
+                    </div>
+                    <div class="dcard">
+                        <div class="ic">🚧</div>
+                        <h4>Resistencia (R)</h4>
+                        <p>Oposición al paso de la corriente. Se mide en <strong>Ohmios (Ω)</strong>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hb" style="max-width:750px">
+                <p style="color:var(--azul)">💡 <strong>Recuerda:</strong> 1 Amperio = 1 Coulomb por segundo (1 A = 1
+                    C/s).</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: CONTENIDO - Ley de Ohm -->
+        <div class="slide" id="slide-8">
+            <h2 class="st">📐 Ley de Ohm</h2>
+            <p class="ss">La ecuación fundamental de la electricidad</p>
+            <div class="fb" style="font-size:2.2rem">V = I · R</div>
+            <div class="cb" style="max-width:750px">
+                <div class="sb">
+                    <p style="font-size:1.15rem;color:var(--azul);line-height:1.8">
+                        La <strong style="color:var(--naranja)">Ley de Ohm</strong> establece que el voltaje (V) a
+                        través de un conductor es directamente proporcional a la corriente (I) que lo atraviesa, siendo
+                        la resistencia (R) la constante de proporcionalidad.<br><br>
+                        <strong>Variantes de la fórmula:</strong><br>
+                        • <strong style="font-size:1.3rem">V = I · R</strong> → calcular el voltaje<br>
+                        • <strong style="font-size:1.3rem">I = V / R</strong> → calcular la corriente<br>
+                        • <strong style="font-size:1.3rem">R = V / I</strong> → calcular la resistencia
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: CONTENIDO - Ejemplo resuelto -->
+        <div class="slide" id="slide-9">
+            <h2 class="st">📝 Ejemplo Resuelto</h2>
+            <p class="ss">Paso a paso con la Ley de Ohm</p>
+            <div class="cb" style="max-width:750px">
+                <div class="hb">
+                    <p style="color:var(--azul);font-size:1.1rem">📋 <strong>Problema:</strong> Un foco está conectado a
+                        una batería de <strong style="color:var(--naranja)">12 V</strong> y tiene una resistencia de
+                        <strong style="color:var(--naranja)">4 Ω</strong>. ¿Cuánta corriente circula por el circuito?
+                    </p>
+                </div>
+                <div class="sb">
+                    <p style="color:var(--azul);font-size:1.1rem">
+                        <span class="sn">1</span> <strong>Datos:</strong><br>
+                        &nbsp;&nbsp;&nbsp;V = 12 V &nbsp;|&nbsp; R = 4 Ω &nbsp;|&nbsp; I = ?
+                    </p>
+                </div>
+                <div class="sb">
+                    <p style="color:var(--azul);font-size:1.1rem">
+                        <span class="sn">2</span> <strong>Fórmula:</strong><br>
+                        &nbsp;&nbsp;&nbsp;I = V / R
+                    </p>
+                </div>
+                <div class="sb">
+                    <p style="color:var(--azul);font-size:1.1rem">
+                        <span class="sn">3</span> <strong>Sustitución:</strong><br>
+                        &nbsp;&nbsp;&nbsp;I = 12 V / 4 Ω
+                    </p>
+                </div>
+                <div class="sb">
+                    <p style="color:var(--azul);font-size:1.1rem">
+                        <span class="sn">4</span> <strong>Resultado:</strong><br>
+                        &nbsp;&nbsp;&nbsp;<strong style="color:var(--naranja);font-size:1.4rem">I = 3 A</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: CONTENIDO - Potencia eléctrica -->
+        <div class="slide" id="slide-10">
+            <h2 class="st">💡 Potencia Eléctrica</h2>
+            <p class="ss">¿Cuánta energía consume un aparato?</p>
+            <div class="fb" style="font-size:2rem">P = V · I</div>
+            <div class="cb" style="max-width:750px">
+                <div class="sb">
+                    <p style="font-size:1.15rem;color:var(--azul);line-height:1.8">
+                        La <strong style="color:var(--naranja)">potencia eléctrica</strong> indica la rapidez con que se
+                        consume o transforma la energía eléctrica.<br><br>
+                        • <strong>P</strong> = potencia en <strong>Watts (W)</strong><br>
+                        • <strong>V</strong> = voltaje en Voltios<br>
+                        • <strong>I</strong> = corriente en Amperios<br><br>
+                        <strong>Otras formas:</strong><br>
+                        • P = I² · R<br>
+                        • P = V² / R
+                    </p>
+                </div>
+                <div class="hb">
+                    <p style="color:var(--azul)">💡 <strong>Ejemplo rápido:</strong> Un foco de 120 V que consume 0.5 A
+                        tiene una potencia de:<br>
+                        P = 120 × 0.5 = <strong style="color:var(--naranja)">60 W</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: EXPLORACIÓN VISUAL -->
+        <div class="slide" id="slide-11">
+            <h2 class="st">🔍 Exploración Visual</h2>
+            <p class="ss">Haz clic en cada elemento para explorar</p>
+            <div class="ea" style="background:var(--grad-principal);color:var(--blanco)">
+                <div class="dc" style="max-width:750px;margin:0 auto">
+                    <div class="ec" style="flex:1;min-width:200px" onclick="toggleE('ei1')">
+                        <div class="ic">🔋</div>
+                        <p><strong>Circuito simple</strong></p>
+                        <div class="ei" id="ei1">
+                            <p>Un circuito simple consta de: una fuente (batería), un conductor (cable) y una carga
+                                (foco, motor). La corriente sale del terminal (+), recorre el circuito y regresa al
+                                terminal (−).</p>
+                        </div>
+                    </div>
+                    <div class="ec" style="flex:1;min-width:200px" onclick="toggleE('ei2')">
+                        <div class="ic">📊</div>
+                        <p><strong>Triángulo de Ohm</strong></p>
+                        <div class="ei" id="ei2">
+                            <p>El triángulo V-I-R es una herramienta visual: V arriba, I y R abajo. Tapa la variable que
+                                buscas: V = I·R, I = V/R, R = V/I. ¡Es un truco muy útil para recordar las tres
+                                fórmulas!</p>
+                        </div>
+                    </div>
+                    <div class="ec" style="flex:1;min-width:200px" onclick="toggleE('ei3')">
+                        <div class="ic">🔀</div>
+                        <p><strong>CC vs. CA</strong></p>
+                        <div class="ei" id="ei3">
+                            <p>En CC la gráfica voltaje-tiempo es una línea recta horizontal (constante). En CA es una
+                                onda sinusoidal que oscila entre valores positivos y negativos. La frecuencia en
+                                Guatemala es 60 Hz (60 ciclos por segundo).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ec" style="margin-top:20px;max-width:400px;margin-left:auto;margin-right:auto"
+                    onclick="toggleE('ei4')">
+                    <div class="ic">⚠️</div>
+                    <p><strong>Seguridad eléctrica</strong></p>
+                    <div class="ei" id="ei4">
+                        <p>La corriente eléctrica puede ser peligrosa. Corrientes mayores a <strong>0.01 A</strong> a
+                            través del cuerpo humano pueden causar daño. Por eso existen fusibles, interruptores y
+                            conexiones a tierra para protegernos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: ACTIVIDAD DE COMPRENSIÓN -->
+        <div class="slide" id="slide-12">
+            <h2 class="st">✅ Actividad de Comprensión</h2>
+            <p class="ss">Pon a prueba lo que aprendiste</p>
+            <div class="ac">
+                <div class="qb">
+                    <p class="qt">1. Según la Ley de Ohm, si V = 24 V y R = 8 Ω, ¿cuánto vale I?</p>
+                    <div class="oc" id="a1-opts">
+                        <button class="ob" onclick="chk(this,true,'a1','')">3 A</button>
+                        <button class="ob" onclick="chk(this,false,'a1','Recuerda: I = V / R = 24 / 8.')">192 A</button>
+                        <button class="ob"
+                            onclick="chk(this,false,'a1','Esa sería la resistencia si V=32. Usa I = V/R.')">32
+                            A</button>
+                        <button class="ob" onclick="chk(this,false,'a1','Divide, no restes. I = V / R = 24 / 8.')">16
+                            A</button>
+                    </div>
+                    <div class="fdb" id="a1-fb"></div>
+                </div>
+                <div class="qb">
+                    <p class="qt">2. ¿Cuál es la unidad de medida de la resistencia eléctrica?</p>
+                    <div class="oc" id="a2-opts">
+                        <button class="ob"
+                            onclick="chk(this,false,'a2','El Voltio mide la diferencia de potencial, no la resistencia.')">Voltio
+                            (V)</button>
+                        <button class="ob"
+                            onclick="chk(this,false,'a2','El Amperio mide la corriente eléctrica.')">Amperio
+                            (A)</button>
+                        <button class="ob" onclick="chk(this,true,'a2','')">Ohmio (Ω)</button>
+                        <button class="ob" onclick="chk(this,false,'a2','El Watt mide la potencia eléctrica.')">Watt
+                            (W)</button>
+                    </div>
+                    <div class="fdb" id="a2-fb"></div>
+                </div>
+                <div class="qb">
+                    <p class="qt">3. La corriente alterna (CA) se diferencia de la corriente continua (CC) porque...</p>
+                    <div class="oc" id="a3-opts">
+                        <button class="ob"
+                            onclick="chk(this,false,'a3','Eso describe a la corriente continua (CC), no a la alterna.')">Fluye
+                            siempre en la misma dirección</button>
+                        <button class="ob" onclick="chk(this,true,'a3','')">Cambia de dirección periódicamente</button>
+                        <button class="ob"
+                            onclick="chk(this,false,'a3','Ambos tipos de corriente necesitan un circuito cerrado.')">No
+                            necesita un circuito cerrado</button>
+                        <button class="ob"
+                            onclick="chk(this,false,'a3','La corriente alterna sí tiene resistencia.')">No tiene
+                            resistencia</button>
+                    </div>
+                    <div class="fdb" id="a3-fb"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: JUEGO EDUCATIVO -->
+        <div class="slide" id="slide-13">
+            <h2 class="st">🎮 Juego: Aplica la Ley de Ohm</h2>
+            <p class="ss">Selecciona el resultado correcto para cada situación</p>
+            <div class="gc">
+                <p class="qt" id="gop"></p>
+                <div class="gi" id="gopts"></div>
+                <div class="fdb" id="gfb"></div>
+                <div class="gs" id="gst">Aciertos: 0 de 5</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: APLICACIÓN PRÁCTICA -->
+        <div class="slide" id="slide-14">
+            <h2 class="st">🌟 Aplicación Práctica</h2>
+            <p class="ss">La electricidad en la vida real</p>
+            <div class="ps">
+                <p style="font-size:5rem;margin:20px 0">💡🏠</p>
+                <p style="font-size:1.2rem;color:var(--azul);line-height:1.6;margin-bottom:25px">Un televisor en tu casa
+                    funciona con un voltaje de <strong style="color:var(--naranja)">120 V</strong> y consume una
+                    corriente de <strong style="color:var(--naranja)">2.5 A</strong>.<br><br><strong>¿Cuál es la
+                        resistencia del televisor?</strong><br><span style="font-size:.95rem">(Pista: R = V / I)</span>
+                </p>
+                <div><input type="number" class="ia" id="pa" placeholder="?" step="0.1"><span
+                        style="font-size:1.3rem;color:var(--azul);font-weight:bold"> Ω</span><br><button class="ckb"
+                        onclick="chkP()">Verificar ✓</button></div>
+                <div class="fdb" id="pfb"></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: REPASO FINAL -->
+        <div class="slide" id="slide-15">
+            <h2 class="st">📝 Repaso Final</h2>
+            <p class="ss">Demuestra lo que aprendiste</p>
+            <div class="ac">
+                <div class="qp" id="qprog">
+                    <div class="qd active" id="qd-1"></div>
+                    <div class="qd" id="qd-2"></div>
+                    <div class="qd" id="qd-3"></div>
+                    <div class="qd" id="qd-4"></div>
+                    <div class="qd" id="qd-5"></div>
+                </div>
+                <div class="qb" id="qc"></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: METACOGNICIÓN -->
+        <div class="slide" id="slide-16">
+            <h2 class="st">💭 Reflexiona sobre tu aprendizaje</h2>
+            <p class="ss">Tómate un momento para pensar...</p>
+            <div class="rc">
+                <div class="rcard">
+                    <div class="ic">🧠</div>
+                    <h3>¿Qué aprendí hoy?</h3><textarea class="rta"
+                        placeholder="Escribe lo que aprendiste sobre electricidad y la Ley de Ohm..."></textarea>
+                </div>
+                <div class="rcard">
+                    <div class="ic">✨</div>
+                    <h3>¿Qué fue lo más fácil o difícil?</h3><textarea class="rta"
+                        placeholder="¿Qué conceptos te resultaron más claros o retadores?"></textarea>
+                </div>
+                <div class="rcard">
+                    <div class="ic">🌍</div>
+                    <h3>¿Dónde aplico lo que aprendí?</h3><textarea class="rta"
+                        placeholder="¿En qué situaciones cotidianas puedes identificar la Ley de Ohm?"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: CIERRE -->
+        <div class="slide cls" id="slide-17">
+            <h2 class="st">🎉 ¡Excelente trabajo!</h2>
+            <div class="abadge">⭐</div>
+            <p class="cm">Has completado la <strong>Lección 18: Electricidad</strong><br><br>Ahora comprendes qué es la
+                corriente eléctrica, los tipos de corriente, la Ley de Ohm y la potencia eléctrica.<br><br><strong>¡La
+                    electricidad ilumina el mundo! 💡🚀</strong>
+            </p>
+            <div class="badge" style="margin-top:30px">✅ Lección Completada</div>
+        </div>
+
+        <!-- NAV -->
+        <button class="nav l" id="pb" onclick="cs(-1)">◀</button>
+        <button class="nav r" id="nb" onclick="cs(1)">▶</button>
+        <div class="pbar" id="pbar"></div>
+        <div class="scnt" id="scnt">1 / 17</div>
+    </div>
+
+    <script>
+        let cur = 1; const tot = 17;
+        function cs(d) { const n = cur + d; if (n >= 1 && n <= tot) { document.getElementById(`slide-${cur}`).classList.remove('active'); cur = n; document.getElementById(`slide-${cur}`).classList.add('active'); un(); } }
+        function un() { document.getElementById('scnt').textContent = `${cur} / ${tot}`; document.getElementById('pbar').style.width = `${(cur / tot) * 100}%`; document.getElementById('pb').disabled = cur === 1; document.getElementById('nb').disabled = cur === tot; }
+        function toggleE(id) { document.getElementById(id).classList.toggle('show'); }
+        function chk(btn, ok, aid, hint) { const fb = document.getElementById(`${aid}-fb`); document.querySelectorAll(`#${aid}-opts .ob`).forEach(b => { b.classList.remove('correct', 'incorrect'); b.disabled = false; }); if (ok) { btn.classList.add('correct'); fb.className = 'fdb correct'; fb.innerHTML = `<span class="fi">🎉</span><strong>¡Correcto!</strong> ¡Muy bien hecho!`; } else { btn.classList.add('incorrect'); fb.className = 'fdb incorrect'; fb.innerHTML = `<span class="fi">💡</span><strong>¡Casi!</strong> ${hint}<br><button class="rb" onclick="rsa('${aid}')">Intentar de nuevo 🔄</button>`; } }
+        function rsa(id) { const fb = document.getElementById(`${id}-fb`); fb.className = 'fdb'; fb.innerHTML = ''; fb.style.display = 'none'; document.querySelectorAll(`#${id}-opts .ob`).forEach(b => b.classList.remove('correct', 'incorrect')); }
+
+        /* Juego educativo: Ley de Ohm */
+        const gd = [
+            { q: 'V = 10 V, R = 5 Ω → I = ?', correct: '2 A', opts: ['2 A', '50 A', '0.5 A', '15 A'] },
+            { q: 'I = 3 A, R = 10 Ω → V = ?', correct: '30 V', opts: ['30 V', '3.3 V', '13 V', '0.3 V'] },
+            { q: 'V = 220 V, I = 10 A → R = ?', correct: '22 Ω', opts: ['22 Ω', '2 200 Ω', '210 Ω', '2.2 Ω'] },
+            { q: 'V = 9 V, R = 3 Ω → I = ?', correct: '3 A', opts: ['3 A', '27 A', '6 A', '12 A'] },
+            { q: 'I = 0.5 A, R = 100 Ω → V = ?', correct: '50 V', opts: ['50 V', '200 V', '0.005 V', '99.5 V'] }
+        ];
+        let cgq = 0, gsc = 0;
+        function initG() { ldG(); }
+        function ldG() { if (cgq >= gd.length) { shGC(); return; } const q = gd[cgq]; document.getElementById('gop').textContent = q.q; const c = document.getElementById('gopts'); c.innerHTML = '';[...q.opts].sort(() => Math.random() - .5).forEach(o => { const d = document.createElement('div'); d.className = 'gitem'; d.textContent = o; d.onclick = function () { chkG(this, o); }; c.appendChild(d); }); document.getElementById('gfb').className = 'fdb'; document.getElementById('gfb').innerHTML = ''; }
+        function chkG(el, ans) { const correct = gd[cgq].correct; const fb = document.getElementById('gfb'); if (ans === correct) { el.classList.add('ca'); gsc++; fb.className = 'fdb correct'; fb.innerHTML = `<span class="fi">✅</span> ¡Correcto! Respuesta: ${correct}`; setTimeout(() => { cgq++; uGS(); ldG(); }, 1500); } else { el.classList.add('wa'); fb.className = 'fdb incorrect'; fb.innerHTML = `<span class="fi">💪</span> Recuerda: V = I·R, I = V/R, R = V/I. ¡Inténtalo!<button class="rb" onclick="ldG()">Reintentar 🔄</button>`; } }
+        function uGS() { document.getElementById('gst').textContent = `Aciertos: ${gsc} de ${gd.length}`; }
+        function shGC() { document.getElementById('gop').textContent = '¡Juego completado!'; document.getElementById('gopts').innerHTML = `<div style="text-align:center;padding:30px"><p style="font-size:4rem;margin-bottom:20px">🏆</p><p style="font-size:1.3rem;color:var(--azul)">Obtuviste <strong>${gsc} de ${gd.length}</strong> respuestas correctas.</p><button class="rb" onclick="rG()" style="margin-top:20px">Jugar de nuevo 🔄</button></div>`; document.getElementById('gfb').className = 'fdb'; }
+        function rG() { cgq = 0; gsc = 0; uGS(); ldG(); }
+
+        /* Aplicación práctica: R = V / I = 120 / 2.5 = 48 Ω */
+        function chkP() {
+            const ans = parseFloat(document.getElementById('pa').value); const fb = document.getElementById('pfb');
+            if (Math.abs(ans - 48) < 1) { fb.className = 'fdb correct'; fb.innerHTML = `<span class="fi">🎉</span><strong>¡Excelente!</strong> R = V / I = 120 / 2.5 = <strong>48 Ω</strong>`; }
+            else if (isNaN(ans)) { fb.className = 'fdb incorrect'; fb.innerHTML = `<span class="fi">✏️</span> Escribe un número para verificar.`; }
+            else { fb.className = 'fdb incorrect'; fb.innerHTML = `<span class="fi">💡</span><strong>Revisa:</strong> R = V / I = 120 / 2.5. Divide el voltaje entre la corriente.<br><button class="rb" onclick="rP()">Intentar de nuevo 🔄</button>`; }
+        }
+        function rP() { document.getElementById('pa').value = ''; const fb = document.getElementById('pfb'); fb.className = 'fdb'; fb.innerHTML = ''; }
+
+        /* Repaso final */
+        const qqs = [
+            { question: '¿Qué establece la Ley de Ohm?', options: ['V = m · a', 'V = I · R', 'V = P · t', 'V = F · d'], correct: 1 },
+            { question: '¿En qué unidad se mide la corriente eléctrica?', options: ['Voltios (V)', 'Ohmios (Ω)', 'Amperios (A)', 'Watts (W)'], correct: 2 },
+            { question: '¿Qué tipo de corriente proporcionan las pilas y baterías?', options: ['Corriente alterna (CA)', 'Corriente continua (CC)', 'Corriente mixta', 'Corriente estática'], correct: 1 },
+            { question: 'Si V = 60 V e I = 5 A, ¿cuál es la resistencia?', options: ['300 Ω', '12 Ω', '55 Ω', '65 Ω'], correct: 1 },
+            { question: '¿Cuál es la fórmula de la potencia eléctrica?', options: ['P = m · g', 'P = V · I', 'P = F / A', 'P = d / t'], correct: 1 }
+        ];
+        let cqq = 0, qa = [false, false, false, false, false];
+        function initQ() { ldQ(); }
+        function ldQ() { if (cqq >= qqs.length) { shQC(); return; } const q = qqs[cqq]; const c = document.getElementById('qc'); let h = '<div class="oc">'; q.options.forEach((o, i) => { h += `<button class="ob" onclick="chkQ(${i})">${o}</button>`; }); h += '</div><div class="fdb" id="qfb"></div>'; c.innerHTML = `<p class="qt">${q.question}</p>${h}`; uQD(); }
+        function chkQ(idx) { const q = qqs[cqq], fb = document.getElementById('qfb'); const btns = document.querySelectorAll('#qc .ob'); btns.forEach((b, i) => { b.disabled = true; if (i === q.correct) b.classList.add('correct'); else if (i === idx) b.classList.add('incorrect'); }); if (idx === q.correct) { qa[cqq] = 'correct'; fb.className = 'fdb correct'; fb.innerHTML = `<span class="fi">✅</span> ¡Muy bien!`; } else { qa[cqq] = 'wrong'; fb.className = 'fdb incorrect'; fb.innerHTML = `<span class="fi">📚</span> La respuesta correcta es: <strong>${q.options[q.correct]}</strong><button class="rb" onclick="rtQ()">Intentar de nuevo 🔄</button>`; } uQD(); if (idx === q.correct) setTimeout(() => { cqq++; ldQ(); }, 1500); }
+        function rtQ() { qa[cqq] = false; ldQ(); }
+        function uQD() { for (let i = 0; i < 5; i++) { const d = document.getElementById(`qd-${i + 1}`); d.className = 'qd'; if (i === cqq) d.classList.add('active'); if (qa[i] === 'correct') d.classList.add('completed'); if (qa[i] === 'wrong') d.classList.add('wrong'); } }
+        function shQC() { const cc = qa.filter(a => a === 'correct').length; document.getElementById('qc').innerHTML = `<div style="text-align:center;padding:30px"><p style="font-size:4rem;margin-bottom:20px">🏅</p><p style="font-size:1.4rem;color:var(--azul)"><strong>¡Repaso completado!</strong><br>Respondiste correctamente ${cc} de 5.</p><button class="rb" onclick="rsQ()" style="margin-top:20px">Repetir repaso 🔄</button></div>`; }
+        function rsQ() { cqq = 0; qa = [false, false, false, false, false]; ldQ(); }
+
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') cs(-1); if (e.key === 'ArrowRight') cs(1); });
+        document.addEventListener('DOMContentLoaded', () => { un(); initG(); initQ(); });
+    </script>
+</body>
+
+</html>
